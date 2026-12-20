@@ -330,7 +330,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!
 
 // ===== agendamento online =====
 // Cole aqui o link do App da Web do Google (passo 4 do guia). Vazio = modo demonstração.
-const API='';
+const API='https://script.google.com/macros/s/AKfycbwSDNidJULTo72CnQhxa7La4lw31IwBvl9PJaCu_1zUEoxa5iiOHajE6c_wj8VOy7A/exec';
 // Duração de cada serviço, em minutos (confirmar com a Letícia)
 const DUR={aplic:150,manut:90,'Design de sobrancelha':30,'Design + henna':45,'Brow lamination':60,'Lash lifting':60,'Remoção química':30,'Spa labial':30};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
