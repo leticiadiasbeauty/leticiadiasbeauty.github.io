@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Letícia Dias Beauty — Lash e sobrancelhas</title>
-<meta name="claude:search" content="Site premium de uma lash designer com abertura em tela cheia: a foto inteira da lash designer com o nome dela por cima e partículas douradas em 3D ao fundo, seção Quem sou eu com foto, galeria de trabalhos em carrossel separada por efeito, catálogo de extensões de cílios, sobrancelhas, lash lifting e cuidados com foto e preço, cards com efeito 3D e agendamento online simples em um só bloco. Visual preto, creme e dourado, elegante e animado.">
+<meta name="claude:search" content="Site premium de uma lash designer com abertura em tela cheia: a foto inteira da lash designer com o nome dela por cima e partículas douradas em 3D ao fundo, seção Quem sou eu com foto, vídeo do espaço, galeria de trabalhos em carrossel separada por efeito, catálogo de extensões de cílios, sobrancelhas, lash lifting e cuidados com foto e preço, cards com efeito 3D e agendamento online simples em um só bloco. Visual preto, creme e dourado, elegante e animado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ label{font-size:14px;font-weight:500;display:grid;gap:6px}
 <div class="pg" id="pg"></div>
 <header class="top" id="top"><div class="w">
 <a class="lg" href="#inicio">Letícia Dias<small>BEAUTY · LASH DESIGNER</small></a>
-<nav class="nav"><a href="#sobre">Quem sou eu</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#agendar">Agendar</a><a href="#antes">Antes do procedimento</a><a href="#politica">Política</a></nav>
+<nav class="nav"><a href="#sobre">Quem sou eu</a><a href="#espaco">Meu espaço</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#agendar">Agendar</a><a href="#antes">Antes do procedimento</a><a href="#politica">Política</a></nav>
 <a class="btn" href="#agendar">Agendar</a>
 </div></header>
 
@@ -110,6 +110,28 @@ label{font-size:14px;font-weight:500;display:grid;gap:6px}
 <p style="margin:20px 0 0 27px;font-size:15px"><a href="https://www.instagram.com/leticiadiasch_beauty/">Veja mais no Instagram @leticiadiasch_beauty →</a></p>
 </div>
 </div></section>
+<style>
+.esp{background:var(--bk);color:var(--cr);padding:100px 16px;overflow:hidden;position:relative}
+.esp::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;left:-260px;top:-180px;background:radial-gradient(circle,#c9ad7f26,transparent 65%);pointer-events:none}
+.esp .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.esp h2{font-size:clamp(40px,5.6vw,68px)}
+.esp p{color:#cfc4b6;font-size:18px;max-width:28em;margin:22px 0 30px}
+.esp ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
+.esp li{display:flex;gap:12px;align-items:center;color:var(--cr)}
+.esp li::before{content:"";width:8px;height:8px;rotate:45deg;background:var(--gold);flex:none}
+.vd{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#1c1714;box-shadow:0 40px 90px #000a,0 0 0 1px #c9ad7f55}
+.vd video{width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff44;background:#0e0c0bb3;backdrop-filter:blur(8px);color:var(--cr);font:500 14px Geist,sans-serif;cursor:pointer}
+@media(max-width:860px){.esp .w{grid-template-columns:1fr;gap:40px}.vd{width:min(100%,340px)}}
+</style>
+<section class="esp" id="espaco"><div class="w">
+<div class="rv"><div class="k" style="color:var(--gold)">Meu espaço</div><h2>Um cantinho pensado <em>com carinho</em></h2>
+<p>Sejam bem-vindas ao nosso novo espaço. Cada detalhe foi pensado para que cada uma de vocês se sinta ainda mais especial.</p>
+<ul><li>Ambiente reservado, calmo e aconchegante</li><li>Maca confortável para você relaxar durante o procedimento</li><li>Água e café esperando por você</li></ul>
+<a class="btn" href="#agendar">Agendar meu horário</a></div>
+<div class="vd rv" style="--d:.15s"><video id="vEsp" src="img/nosso-espaco.mp4" poster="img/nosso-espaco-capa.webp" muted loop playsinline preload="metadata" aria-label="Vídeo do espaço da Letícia Dias Beauty"></video><button type="button" class="som" id="vSom" aria-pressed="false">Ativar som</button></div>
+</div></section>
+
 
 
 <style>
@@ -331,6 +353,11 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){
 $('trabalhos').addEventListener('click',e=>{const g=e.target.closest('.gi');if(g){$('lbi').src=g.dataset.src;$('lbi').alt=g.querySelector('img').alt;$('lbx').hidden=false;return}if(e.target.closest('#lbx'))$('lbx').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('lbx').hidden=true});
 rGal();
+// vídeo do espaço: toca sozinho (sem som) quando aparece na tela
+{const v=$('vEsp');if(v){const io2=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}},{threshold:.35});io2.observe(v);
+ $('vSom').onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});$('vSom').textContent=v.muted?'Ativar som':'Tirar som';$('vSom').setAttribute('aria-pressed',String(!v.muted))};
+ if(RM){v.controls=true}}}
+
 // marquee
 const mqi=['Fox Eyes','Mega Egípcio','Volume Brasileiro','Raposa','Brow Lamination','Lash Lifting','Egípcio','Mega Fox','Kim Kardashian'];
 $('mq').innerHTML=[...mqi,...mqi].map(t=>`<span>${t}</span>`).join('');
