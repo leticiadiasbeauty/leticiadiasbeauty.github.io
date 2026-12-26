@@ -133,14 +133,15 @@ label{font-size:14px;font-weight:500;display:grid;gap:6px}
 .tab{position:relative;z-index:1;flex:none;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:none;color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer;transition:color .3s}
 .tab[aria-selected=true]{color:var(--cr)}
 .ind{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--bk);transition:left .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1)}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;perspective:1200px}
+.sg{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:18px;perspective:1200px;max-width:calc(var(--c,3)*340px);}
 .sc{position:relative;background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 14px 40px #2a242014;animation:pop .7s both;animation-delay:var(--d)}
 @keyframes pop{from{opacity:0;translate:0 30px;scale:.96}}
 .sc .im{overflow:hidden;aspect-ratio:4/3}.sc img{width:100%;height:100%;object-fit:cover;transition:scale .8s}.sc:hover img{scale:1.08}
 .sc .b{padding:20px;display:grid;gap:10px;flex:1;align-content:start}
 .sc h3{font-size:26px}.sc p{margin:0;color:var(--mute);font-size:15px}
-.pr{display:flex;gap:10px;flex-wrap:wrap}.pr span{flex:1;background:var(--cr);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
-.pr b{display:block;font:500 21px Geist;color:var(--ink)}
+.pr{display:flex;gap:10px;flex-wrap:wrap}.pr span{flex:1 1 100px;min-width:0;background:var(--cr);border-radius:14px;padding:9px 11px;font-size:12px;color:var(--mute)}
+.pr b{display:block;font:500 18px Geist;color:var(--ink);white-space:nowrap}
+@media(max-width:600px){.sc .b{padding:14px;gap:8px}.sc h3{font-size:21px}.pr span{flex-basis:100%}.pr b{font-size:17px}.sc .btn{margin:0 14px 14px;min-height:42px;padding:0 10px;font-size:14px;white-space:nowrap}}
 .sc .btn{margin:0 20px 20px;min-height:46px;background:none;color:var(--ink);border:1px solid #2a242026;transition:background .3s,color .3s,border-color .3s}.sc .btn:hover{background:var(--bk);color:var(--cr);border-color:var(--bk)}
 .tag{font-size:12px;font-weight:600;color:#a8875a}
 .rule{margin-top:28px;padding:20px 22px;border-radius:18px;border:1px solid #c9ad7f;font-size:15px;background:#fff6}
@@ -280,7 +281,7 @@ const CAT=[
  {id:'efeitos',n:'Efeitos de cílios',s:[
   ['Volume Brasileiro','brasileiro',160,100],
   ['Volume Brasileiro Marrom','marrom',170,105],['Efeito Egípcio','egipcio',180,110],['Mega Egípcio','mega',180,110],
-  ['Europeia','europeia',150,100],['Kim Kardashian','kim',160,100],['Efeito Raposa','raposa',170,100],
+  ['Kim Kardashian','kim',160,100],['Efeito Raposa','raposa',170,100],
   ['Princesa','princesa',170,100],['Efeito Delineado','delineado',180,100],['Fox Eyes','fox',180,100],['Mega Fox','megafox',180,100]]},
  {id:'sobrancelhas',n:'Sobrancelhas',s:[
   ['Design de sobrancelha','design',30,null,'Formato ideal para valorizar seus traços, com leveza e harmonia.'],
@@ -346,11 +347,15 @@ document.querySelectorAll('.t3').forEach(e=>tilt(e,12));
 let cur='efeitos';
 $('tabs').insertAdjacentHTML('beforeend',CAT.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cur}" data-t="${c.id}">${c.n}</button>`).join(''));
 function ind(){const b=$('tabs').querySelector('[aria-selected=true]');$('ind').style.left=b.offsetLeft+'px';$('ind').style.width=b.offsetWidth+'px'}
+// colunas sem buraco: escolhe quantas colunas cabem e dividem o total de cards
+function fitGrid(){const g=$('sg'),n=g.children.length,w=g.parentElement.clientWidth,mx=Math.max(1,Math.min(n,Math.floor((w+18)/(w<600?168:190))));
+ let c=mx;while(c>1&&n%c)c--; g.style.setProperty('--c',c)}
+new ResizeObserver(()=>fitGrid()).observe($('sg').parentElement);
 function grid(){const c=CAT.find(x=>x.id===cur);
  $('sg').innerHTML=c.s.map(([n,img,a,m,d],i)=>`<div class="sc" style="--d:${i*.07}s"><div class="im"><img src="${IMG[img]}" alt="${n}" loading="lazy"></div><div class="b">${TOP.includes(n)?'<span class="tag">Mais procurado</span>':''}<h3>${n}</h3>${d?`<p>${d}</p>`:''}
  <div class="pr"><span>${m?'Aplicação':'Valor'}<b>${brl(a)}</b></span>${m?`<span>Manutenção<b>${brl(m)}</b></span>`:''}</div></div>
  <a class="btn d" href="#agendar" data-pick="${n}">Agendar este</a><span class="sh"></span></div>`).join('');
- $('sg').querySelectorAll('.sc').forEach(e=>tilt(e,8));
+ $('sg').querySelectorAll('.sc').forEach(e=>tilt(e,8));fitGrid();
  $('rule').innerHTML=c.s[0][3]?'<b>Manutenção:</b> feita em até 15 dias tem R$ 10 de desconto. Depois de 30 dias, é cobrada como nova aplicação.':'Os valores acima são por sessão. Tire suas dúvidas pelo WhatsApp.'}
 grid();ind();addEventListener('resize',ind);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;cur=b.dataset.t;$('tabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));ind();grid()});
